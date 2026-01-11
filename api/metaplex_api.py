@@ -1,11 +1,11 @@
 import json
 from cryptography.fernet import Fernet
 import base58
-from solana.keypair import Keypair 
+from trezoa.keypair import Keypair 
 from metaplex.transactions import deploy, topup, mint, send, burn, update_token_metadata
 from utils.execution_engine import execute
 
-class MetaplexAPI():
+class TrezoaplexAPI():
 
     def __init__(self, cfg):
         self.private_key = list(base58.b58decode(cfg["PRIVATE_KEY"]))[:32]

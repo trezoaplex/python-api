@@ -1,7 +1,7 @@
 import time
-from solana.keypair import Keypair 
-from solana.rpc.api import Client
-from solana.rpc.types import TxOpts 
+from trezoa.keypair import Keypair 
+from trezoa.rpc.api import Client
+from trezoa.rpc.types import TxOpts 
 
 def execute(api_endpoint, tx, signers, max_retries=3, skip_confirmation=True, max_timeout=60, target=20, finalized=True):
     client = Client(api_endpoint)

@@ -3,8 +3,8 @@ import struct
 from enum import IntEnum
 from construct import Bytes, Flag, Int8ul
 from construct import Struct as cStruct  # type: ignore
-from solana.publickey import PublicKey
-from solana.transaction import AccountMeta, TransactionInstruction
+from trezoa.publickey import PublicKey
+from trezoa.transaction import AccountMeta, TransactionInstruction
 import base58
 import base64
 

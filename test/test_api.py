@@ -4,11 +4,11 @@ import random
 import json
 import time
 import base58
-from solana.keypair import Keypair
-from solana.rpc.api import Client
+from trezoa.keypair import Keypair
+from trezoa.rpc.api import Client
 from metaplex.metadata import get_metadata
 from cryptography.fernet import Fernet
-from api.metaplex_api import MetaplexAPI
+from api.metaplex_api import TrezoaplexAPI
 
 def await_full_confirmation(client, txn, max_timeout=60):
     if txn is None:
@@ -25,14 +25,14 @@ def await_full_confirmation(client, txn, max_timeout=60):
             print(f"Took {elapsed} seconds to confirm transaction {txn}")
             break
 
-def test(api_endpoint="https://api.devnet.solana.com/"):
+def test(api_endpoint="https://api.devnet.trezoa.com/"):
     keypair = Keypair()
     cfg = {
         "PRIVATE_KEY": base58.b58encode(keypair.seed).decode("ascii"),
         "PUBLIC_KEY": str(keypair.public_key),
         "DECRYPTION_KEY": Fernet.generate_key().decode("ascii"),
     }
-    api = MetaplexAPI(cfg)
+    api = TrezoaplexAPI(cfg)
     client = Client(api_endpoint)
     resp = {}
     while 'result' not in resp:
@@ -86,8 +86,8 @@ if __name__ == "__main__":
     if args.network == None or args.network == 'devnet':
         test()
     elif args.network == 'testnet':
-        test(api_endpoint="https://api.testnet.solana.com/")
+        test(api_endpoint="https://api.testnet.trezoa.com/")
     elif args.network == 'mainnet':
-        test(api_endpoint="https://api.mainnet-beta.solana.com/")
+        test(api_endpoint="https://api.mainnet-beta.trezoa.com/")
     else:
         print("Invalid network argument supplied")

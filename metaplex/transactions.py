@@ -1,10 +1,10 @@
 import json
 import base64
-from solana.publickey import PublicKey 
-from solana.transaction import Transaction
-from solana.keypair import Keypair 
-from solana.rpc.api import Client
-from solana.system_program import transfer, TransferParams, create_account, CreateAccountParams 
+from trezoa.publickey import PublicKey 
+from trezoa.transaction import Transaction
+from trezoa.keypair import Keypair 
+from trezoa.rpc.api import Client
+from trezoa.system_program import transfer, TransferParams, create_account, CreateAccountParams 
 from spl.token._layouts import MINT_LAYOUT, ACCOUNT_LAYOUT
 from spl.token.instructions import (
     get_associated_token_address, mint_to, MintToParams,
