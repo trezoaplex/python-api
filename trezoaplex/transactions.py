@@ -5,14 +5,14 @@ from trezoa.transaction import Transaction
 from trezoa.keypair import Keypair 
 from trezoa.rpc.api import Client
 from trezoa.system_program import transfer, TransferParams, create_account, CreateAccountParams 
-from spl.token._layouts import MINT_LAYOUT, ACCOUNT_LAYOUT
-from spl.token.instructions import (
+from tpl.token._layouts import MINT_LAYOUT, ACCOUNT_LAYOUT
+from tpl.token.instructions import (
     get_associated_token_address, mint_to, MintToParams,
     transfer as spl_transfer, TransferParams as SPLTransferParams,
     burn as spl_burn, BurnParams,
     initialize_mint, InitializeMintParams,
 )
-from metaplex.metadata import (
+from trezoaplex.metadata import (
     create_associated_token_account_instruction,
     create_master_edition_instruction,
     create_metadata_instruction_data, 

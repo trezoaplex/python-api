@@ -6,7 +6,7 @@ import time
 import base58
 from trezoa.keypair import Keypair
 from trezoa.rpc.api import Client
-from metaplex.metadata import get_metadata
+from trezoaplex.metadata import get_metadata
 from cryptography.fernet import Fernet
 from api.metaplex_api import TrezoaplexAPI
 

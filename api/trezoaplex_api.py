@@ -2,7 +2,7 @@ import json
 from cryptography.fernet import Fernet
 import base58
 from trezoa.keypair import Keypair 
-from metaplex.transactions import deploy, topup, mint, send, burn, update_token_metadata
+from trezoaplex.transactions import deploy, topup, mint, send, burn, update_token_metadata
 from utils.execution_engine import execute
 
 class TrezoaplexAPI():
